@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>About Us</h1>
+</header>
+
+<nav class="nav">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="content single-column">
+  <section class="card">
+    <h2>Who We Are</h2>
+    <p> Arngren is a company that sells electronics, gadgets and post office mail items. The company was started in 1983 by Frithjof Arngren. In 1994 they started with mail order sales, and were a pioneer in the field. The company was sold in 1999/2000 to the investor and foundations of Simon Yuen. He rescheduled mail order sales to internet sales, but was bankrupt in one year. 
+<br><br>
+Arngren bought the bankruptcy estate back and runs it on the gameworld. Our company has over 130,000 names in the customer list. We have received significant criticism for the design of their websites.</p>
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; Arngren | About Page</p>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Creative Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Contact Us</h1>
+  <p>We’d love to hear from you!</p>
+</header>
+
+<nav class="nav">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="content single-column">
+  <section class="contact-form">
+    <h2>Get in Touch</h2>
+    <form class="contact-form">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message"></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; Arngren | Contact</p>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Grid Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>www.arngren.net</h1>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Grid -->
+  <main class="content">
+    <section class="background-image">
+      <img src="G:\downloads riz\Arngren Website\Images\Arngren-choice-1.jpeg" alt="Article 1">
+      <h2>Electric 3-Wheel Fat Bike</h2>
+      <p>
+        NOK 25,998
+      </p>
+      <a href="shop.html" class="btn">Read More</a>
+    </section>
+
+    <section class="background-image">
+      <img src="G:\downloads riz\Arngren Website\Images\Arngren-choice-2.jpeg" alt="Article 2">
+      <h2>Electric Car</h2>
+      <p>
+        NOK 89,980
+      </p>
+      <a href="shop.html" class="btn">Read More</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; Arngren is a company that sells electronics, gadgets and post office mail items. The company was started in 1983 by Frithjof Arngren. In 1994 they started with mail order sales, and were a pioneer in the field. The company was sold in 1999/2000 to the investor and foundations of Simon Yuen. He rescheduled mail order sales to internet sales, but was bankrupt in one year. 
+<br><br>
+Arngren bought the bankruptcy estate back and runs it on the gameworld. Our company has over 130,000 names in the customer list. We have received significant criticism for the design of their websites. | Built using Visual Studio Code</p>
+  </header> 
+  </footer>
+
+</body>
+</html>
+// =====================
+// Mobile Navigation Toggle
+// =====================
+const nav = document.querySelector(".nav ul");
+const menuBtn = document.createElement("button");
+menuBtn.classList.add("menu-btn");
+menuBtn.innerHTML = "☰";
+document.querySelector(".nav").prepend(menuBtn);
+
+menuBtn.addEventListener("click", () => {
+  nav.classList.toggle("show");
+});
+
+// =====================
+// Contact Form Validation
+// =====================
+const form = document.querySelector(".contact-form");
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+    const message = document.querySelector("#message").value.trim();
+
+    if (name.length < 2) {
+      alert("Name must be at least 2 characters long.");
+      return;
+    }
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    if (message.length < 10) {
+      alert("Message must be at least 10 characters long.");
+      return;
+    }
+
+    alert("Message sent successfully!");
+    form.reset();
+  });
+}
+
+// =====================
+// Gallery Lightbox
+// =====================
+const galleryImages = document.querySelectorAll(".gallery-img");
+if (galleryImages.length > 0) {
+  const lightbox = document.createElement("div");
+  lightbox.id = "lightbox";
+  document.body.appendChild(lightbox);
+
+  galleryImages.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.classList.add("active");
+      const imgClone = document.createElement("img");
+      imgClone.src = img.src;
+      while (lightbox.firstChild) {
+        lightbox.removeChild(lightbox.firstChild);
+      }
+      lightbox.appendChild(imgClone);
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("active");
+  });
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | My Creative Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Gallery</h1>
+  <p>Explore our items of electronics & gadgets</p>
+</header>
+
+<nav class="nav">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="content">
+  <section class="background-image">
+    <img src="G:\downloads riz\Arngren Website\Images\Arngren-choice-1.jpeg" alt=" Shop Item 1">
+    <h2>Electric 3-Wheel Fat Bike</h2>
+    <p> Brand | Mobility4less <br>
+        Maximum Speed | 20 mph <br>
+        Watts| 750 Watts <br>
+        Volts | 48 V <br><br>
+    </p>
+        <p2 class="p2"> Price | NOK 25,998 </p2>
+        <a href="#" class="btn1">Buy Now</a>
+  
+  </section>
+
+  <section class="background-image">
+    <img src="G:\downloads riz\Arngren Website\Images\Arngren-choice-2.jpeg" alt="Shop Item 2">
+    <h2>Electric Car</h2>
+    <p> 66,000 mi TMU <br> 
+        Color | Green <br>
+        Drive Type | RHD <br>
+        Original & High Quality <br>
+        Manual Transmission <br><br>
+    </p>
+        <p2 class="p2"> Price | NOK 89,980 </p2>
+        <a href="#" class="btn2">Buy Now</a>
+
+  </section>
+
+   <section class="background-image">
+    <img src="G:\downloads riz\Arngren Website\Images\bike-14.jpg" alt="Shop Item 3">
+    <h2>GTX-L-60 Double-Seat Electric Mobility Scooter</h2>
+    <p> Maximum travel distance | 48 mi <br> 
+        Color | Red <br>
+        Maximum speed | 20 mph <br>
+        Brand | Cozytrikes <br>
+        Power type | Battery <br>
+        Maximum load weight | 550 lbs <br><br>
+    </p>
+        <p2 class="p2"> Price | NOK 37,880 </p2>
+        <a href="#" class="btn1">Buy Now</a>
+
+  </section>
+
+   <section class="background-image">
+    <img src="G:\downloads riz\Arngren Website\Images\71PQOd7Q29L._AC_SL1500_.jpg" alt="Shop Item 4">
+    <h2>Electric Car</h2>
+    <p> Brand | Kiraz <br> 
+        Color | Black <br>
+        Item Weight | 49 Pounds (22.05 kg) (22.23 kg) <br>
+        Power type | Electric/Battery <br>
+        Foldable 4 Wheels Scooter <br><br>
+    </p>
+        <p2 class="p2"> Price | NOK 14,500 </p2>
+        <a href="#" class="btn2">Buy Now</a>
+
+  </section>
+
+</main>
+
+   <a href="#" class="btn3">View More</a>
+
+   <br><br>
+
+<footer class="footer">
+  <p>&copy; Arngren | Gallery</p>
+</footer>
+
+</body>
+</html>
+/* Reset and Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f4f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(180deg, #1c2f52, #030820);
+  text-align: center;
+  padding: 2rem;
+  color: #eef2ff;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.nav {
+  background: #435586;
+  padding: 1rem 0;
+}
+
+.nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.nav ul li {
+  margin: 0 1rem;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav ul li a:hover {
+  color: #ffeddc;
+}
+
+/* Content Grid */
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.background-image:hover img {
+  transform: scale(1.05);
+
+}
+.background-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 1rem;
+  font-size: 1.5rem;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.card p {
+  margin: 0 1rem 1.5rem;
+  color: #555;
+  text-align: justify;
+  padding-left: 10rem;
+  padding-right: 10rem;
+  padding-top: 5rem;
+}
+
+.p2 {
+  font-weight: bolder;
+  font-size: larger;
+}
+
+.btn {
+  display: inline-block;
+  margin: 0 1rem 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #1c2f52;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn1 {
+  margin: 0 1rem 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #1c2f52;
+  color: white;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  position: relative; left: 20%;
+}
+
+.btn1:hover {
+  background: #019875;
+
+}
+
+.btn2 {
+  margin: 0 1rem 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #1c2f52;
+  color: white;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  position: relative; left: 20%;
+}
+
+.btn2:hover {
+  background: #019875;
+
+}
+
+  .btn3 {
+  margin: 0 1rem 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #1c2f52;
+  color: white;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  position: absolute; left: 45%;
+}
+
+.btn3:hover {
+  background: #019875;
+
+}
+
+.btn:hover {
+  background: #019875;
+}
+
+/* Footer */
+.footer {
+  background: #435586;
+  text-align: center;
+  padding: 5rem;
+  padding-left: 15rem;
+  padding-right: 15rem;
+  font-size: 12px;
+  color: #eef2ff;
+  margin-top: 2rem;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  .nav ul {
+    flex-direction: column;
+  }
+  .nav ul li {
+    margin: 0.5rem 0;
+  }
+}
+
+/* Single column layout (for About & Contact) */
+.single-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  margin-top: 1.5rem;
+  align-self: flex-start;
+}
+/* Single column layout (for About & Contact) */
+.single-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  margin-top: 1.5rem;
+  align-self: flex-start;
+}
